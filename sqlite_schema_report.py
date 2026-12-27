@@ -11,7 +11,7 @@ def report(path: Path) -> dict[str, object]:
     connection = sqlite3.connect(uri, uri=True)
     connection.row_factory = sqlite3.Row
     try:
-        objects = connection.execute("SELECT type, name, tbl_name FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY type, name").fetchall()
+        objects = connection.execute("SELECT type, name, tbl_name FROM sqlite_master WHERE type IN ('table','view') AND lower(substr(name, 1, 7)) <> 'sqlite_' ORDER BY type, name").fetchall()
         tables = []
         views = []
         for obj in objects:
